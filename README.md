@@ -1,4 +1,4 @@
-# ☕ NS Coffee Stock Management System
+# ☕Stock Management System
 
 <div align="center">
 
