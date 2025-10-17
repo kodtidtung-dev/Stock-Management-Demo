@@ -95,9 +95,11 @@ export const POST = withRateLimit(20, 5 * 60 * 1000)(async (request: NextRequest
         debug: {
           message: error instanceof Error ? error.message : 'Unknown error',
           name: error instanceof Error ? error.name : 'Unknown',
+          stack: error instanceof Error ? error.stack?.split('\n').slice(0, 3).join('\n') : undefined,
           hasJwtSecret: !!process.env.JWT_SECRET,
           hasDatabaseUrl: !!process.env.DATABASE_URL,
           hasDirectUrl: !!process.env.DIRECT_URL,
+          databaseUrlPrefix: process.env.DATABASE_URL?.substring(0, 30),
         }
       },
       { status: HTTP_STATUS.INTERNAL_ERROR }
