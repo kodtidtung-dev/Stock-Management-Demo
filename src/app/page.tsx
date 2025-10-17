@@ -34,7 +34,7 @@ export default function HomePage() {
     }
   }, [user, loading, router])
 
-  const handleQuickLogin = async (username: string, password: string, roleName: string) => {
+  const handleQuickLogin = async (username: string, password: string) => {
     setIsLoggingIn(true)
     try {
       const success = await login(username, password)
@@ -127,7 +127,7 @@ export default function HomePage() {
                   <div>password123</div>
                 </div>
                 <button
-                  onClick={() => handleQuickLogin('demo-owner', 'password123', 'Owner')}
+                  onClick={() => handleQuickLogin('demo-owner', 'password123')}
                   disabled={isLoggingIn}
                   className="w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 flex items-center justify-center space-x-2 disabled:opacity-50"
                 >
@@ -161,7 +161,7 @@ export default function HomePage() {
                   <div>password123</div>
                 </div>
                 <button
-                  onClick={() => handleQuickLogin('demo-staff', 'password123', 'Staff')}
+                  onClick={() => handleQuickLogin('demo-staff', 'password123')}
                   disabled={isLoggingIn}
                   className="w-full bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 flex items-center justify-center space-x-2 disabled:opacity-50"
                 >
