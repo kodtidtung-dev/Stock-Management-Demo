@@ -9,7 +9,7 @@ export async function GET() {
   let prismaTest = { connected: false, error: null, provider: null }
   try {
     await prisma.$connect()
-    // @ts-ignore - accessing internal Prisma property
+    // @ts-expect-error - accessing internal Prisma property
     const provider = prisma._engineConfig?.activeProvider || 'unknown'
     prismaTest = { connected: true, error: null, provider }
   } catch (error) {
