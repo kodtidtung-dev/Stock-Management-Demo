@@ -6,7 +6,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -19,11 +19,11 @@ model User {
   name      String
   active    Boolean  @default(true)
   createdAt DateTime @default(now()) @map("created_at")
-  
+
   stockLogs           StockLog[]
   createdCategories   Category[] @relation("CategoryCreatedBy")
   createdProducts     Product[]  @relation("CreatedBy")
-  
+
   @@map("users")
 }
 

@@ -161,48 +161,69 @@ const ProductModal: React.FC<ProductModalProps> = ({ isOpen, onClose, filterType
 
   if (!isOpen) return null
 
+  // Get header color based on filter type
+  const getHeaderGradient = () => {
+    switch (filterType) {
+      case 'ok':
+        return 'from-green-500 to-emerald-600'
+      case 'lowStock':
+        return 'from-yellow-500 to-orange-600'
+      case 'outOfStock':
+        return 'from-red-500 to-rose-600'
+      default:
+        return 'from-blue-500 to-indigo-600'
+    }
+  }
+
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] flex flex-col">
-        {/* Header */}
-        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-gray-300">
-          <div className="flex items-center space-x-3">
-            <Package className="w-6 h-6 text-gray-800" />
-            <h2 className="text-xl sm:text-2xl font-bold text-gray-900">{title}</h2>
-            <span className="bg-gray-300 text-black text-sm px-3 py-1 rounded-full font-bold">
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
+      <div className="bg-gray-50 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-gray-200 animate-in slide-in-from-bottom-4 duration-300">
+        {/* Header - Modern with gradient */}
+        <div className={`relative flex items-center justify-between p-4 sm:p-6 border-b-2 border-gray-200 bg-gradient-to-r ${getHeaderGradient()} overflow-hidden rounded-t-2xl`}>
+          {/* Animated background effect */}
+          <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-white/5 animate-pulse"></div>
+
+          <div className="relative flex items-center space-x-3 z-10">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center border-2 border-white/30 shadow-lg">
+              <Package className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+            </div>
+            <h2 className="text-lg sm:text-2xl font-extrabold text-white drop-shadow-lg">{title}</h2>
+            <span className="bg-white/20 backdrop-blur-sm text-white text-sm px-3 py-1 rounded-full font-bold border border-white/30">
               {filteredProducts.length}
             </span>
           </div>
+
+          {/* Modern floating close button */}
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            className="relative z-10 p-2 bg-white/20 backdrop-blur-sm hover:bg-white/30 rounded-xl transition-all duration-300 border border-white/30 hover:scale-110 active:scale-95"
           >
-            <X className="w-5 h-5 text-gray-600" />
+            <X className="w-5 h-5 text-white" />
           </button>
         </div>
 
-        {/* Search & Filters */}
-        <div className="p-4 sm:p-6 border-b border-gray-300">
-          <div className="space-y-4 md:space-y-0 md:grid md:grid-cols-2 md:gap-4">
+        {/* Search & Filters - Modern style */}
+        <div className="p-4 sm:p-6 border-b-2 border-gray-200 bg-white">
+          <div className="space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-4">
             {/* Search */}
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-600" />
+            <div className="relative group">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-blue-600 transition-colors" />
               <input
                 type="text"
                 placeholder="ค้นหาสินค้า..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-gray-100 border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-black focus:border-black outline-none placeholder-gray-400"
+                className="w-full pl-10 pr-4 py-3 bg-gray-50 border-2 border-gray-200 text-black rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none placeholder-gray-400 transition-all duration-300 hover:border-gray-300"
               />
             </div>
 
             {/* Category Filter */}
-            <div className="relative">
-              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-600 pointer-events-none z-10" />
+            <div className="relative group">
+              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none z-10 group-focus-within:text-blue-600 transition-colors" />
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full pl-10 pr-8 py-2 bg-gray-100 border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-black focus:border-black outline-none appearance-none"
+                className="w-full pl-10 pr-8 py-3 bg-gray-50 border-2 border-gray-200 text-black rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none appearance-none transition-all duration-300 hover:border-gray-300 cursor-pointer"
               >
                 <option value="">ทุกหมวดหมู่</option>
                 {categories.map((category) => (
@@ -230,11 +251,11 @@ const ProductModal: React.FC<ProductModalProps> = ({ isOpen, onClose, filterType
           ) : (
             <div className="space-y-4">
               {/* Mobile Layout */}
-              <div className="block md:hidden space-y-4">
+              <div className="block md:hidden space-y-3">
                 {filteredProducts.map((product) => (
                   <div
                     key={product.id}
-                    className="p-4 bg-gray-100 rounded-lg border border-gray-300 hover:bg-gray-200 transition-colors"
+                    className="p-4 bg-white rounded-xl border-2 border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 hover:scale-[1.01]"
                   >
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex items-center space-x-3 flex-1 min-w-0">
@@ -272,11 +293,11 @@ const ProductModal: React.FC<ProductModalProps> = ({ isOpen, onClose, filterType
               </div>
               
               {/* Desktop Layout */}
-              <div className="hidden md:block space-y-4">
+              <div className="hidden md:block space-y-3">
                 {filteredProducts.map((product) => (
                   <div
                     key={product.id}
-                    className="flex items-center justify-between p-4 bg-gray-100 rounded-lg border border-gray-300 hover:bg-gray-200 transition-colors"
+                    className="flex items-center justify-between p-4 bg-white rounded-xl border-2 border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 hover:scale-[1.01]"
                   >
                     <div className="flex items-center space-x-4">
                       <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${getStatusColor(product)}`}>
@@ -316,15 +337,15 @@ const ProductModal: React.FC<ProductModalProps> = ({ isOpen, onClose, filterType
           )}
         </div>
 
-        {/* Footer */}
-        <div className="p-4 sm:p-6 border-t border-gray-300 bg-gray-50">
+        {/* Footer - Modern with gradient */}
+        <div className="p-4 sm:p-6 border-t-2 border-gray-200 bg-gradient-to-r from-gray-50 to-blue-50">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-gray-600">
-              แสดง {filteredProducts.length} รายการ
+            <p className="text-sm font-semibold text-gray-700">
+              แสดง <span className="text-blue-600">{filteredProducts.length}</span> รายการ
             </p>
             <button
               onClick={onClose}
-              className="px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded-lg transition-colors font-medium"
+              className="px-6 py-2.5 bg-gradient-to-r from-gray-700 to-gray-900 hover:from-gray-800 hover:to-black text-white rounded-xl transition-all duration-300 font-semibold shadow-lg hover:shadow-xl hover:scale-105 active:scale-95"
             >
               ปิด
             </button>

@@ -81,19 +81,19 @@ export default function StaffPage() {
 
   const getStockIcon = (status: string) => {
     switch (status) {
-      case 'ok': return <CheckCircle2 className="w-5 h-5 text-green-600" />
-      case 'low': return <AlertCircle className="w-5 h-5 text-yellow-600" />
-      case 'out': return <AlertCircle className="w-5 h-5 text-red-600" />
-      default: return <Package className="w-5 h-5 text-black" />
+      case 'ok': return <CheckCircle2 className="w-5 h-5 text-white" />
+      case 'low': return <AlertCircle className="w-5 h-5 text-white" />
+      case 'out': return <AlertCircle className="w-5 h-5 text-white" />
+      default: return <Package className="w-5 h-5 text-white" />
     }
   }
 
   const getInputBorderColor = (status: string) => {
     switch (status) {
-      case 'ok': return 'border-green-300 focus:border-green-500 focus:ring-green-500'
-      case 'low': return 'border-yellow-300 focus:border-yellow-500 focus:ring-yellow-500'
-      case 'out': return 'border-red-300 focus:border-red-500 focus:ring-red-500'
-      case 'error': return 'border-red-400 focus:border-red-500 focus:ring-red-500'
+      case 'ok': return 'border-black focus:border-black focus:ring-black'
+      case 'low': return 'border-yellow-400 focus:border-yellow-500 focus:ring-yellow-500'
+      case 'out': return 'border-red-500 focus:border-red-600 focus:ring-red-600'
+      case 'error': return 'border-red-500 focus:border-red-600 focus:ring-red-600'
       default: return 'border-gray-300 focus:border-black focus:ring-black'
     }
   }
@@ -211,18 +211,26 @@ export default function StaffPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black">
-      {/* Header */}
-      <div className="bg-white border-b-2 border-black sticky top-0 z-10">
-        <div className="px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center border border-black">
-                <Coffee className="w-5 h-5 text-white" />
+    <div className="min-h-screen bg-black relative overflow-hidden">
+      {/* Subtle Animated Background Pattern */}
+      <div className="absolute inset-0 opacity-[0.02]">
+        <div className="absolute top-20 left-20 w-96 h-96 bg-white rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-20 w-96 h-96 bg-white rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
+      </div>
+
+      {/* Header - Black & White Theme */}
+      <div className="relative bg-black border-b-2 border-white/20 sticky top-0 z-10 shadow-2xl">
+        <div className="absolute inset-0 bg-gradient-to-r from-white/5 to-white/10 animate-pulse"></div>
+
+        <div className="relative px-4 py-4 sm:py-6">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center space-x-3 sm:space-x-4">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg">
+                <Coffee className="w-5 h-5 sm:w-6 sm:h-6 text-black" />
               </div>
               <div>
-                <h1 className="text-xl font-extrabold text-black tracking-tight">อัปเดตสต็อก</h1>
-                <p className="text-sm text-black font-medium">{getCurrentDate()}</p>
+                <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">อัปเดตสต็อก</h1>
+                <p className="text-sm sm:text-base text-white font-medium">{getCurrentDate()}</p>
               </div>
             </div>
             <div className="flex items-center space-x-2">
@@ -230,41 +238,45 @@ export default function StaffPage() {
               {user.role === 'OWNER' && (
                 <button
                   onClick={() => router.push('/dashboard')}
-                  className="p-2 hover:bg-green-100 rounded-full transition-colors border border-green-300 bg-green-50"
+                  className="p-2 bg-white hover:bg-gray-200 rounded-xl transition-all duration-300 border-2 border-white hover:scale-110 active:scale-95"
                   title="กลับไปหน้า Dashboard"
                 >
-                  <ArrowLeft className="w-5 h-5 text-green-600" />
+                  <ArrowLeft className="w-5 h-5 text-black" />
                 </button>
               )}
 
               <button
                 onClick={() => router.push('/stock-history')}
-                className="p-2 hover:bg-blue-100 rounded-full transition-colors border border-blue-300 bg-blue-50"
+                className="p-2 bg-white hover:bg-gray-200 rounded-xl transition-all duration-300 border-2 border-white hover:scale-110 active:scale-95"
                 title="ดูประวัติและแก้ไขสต็อก"
               >
-                <History className="w-5 h-5 text-blue-600" />
+                <History className="w-5 h-5 text-black" />
               </button>
               <button
                 onClick={logout}
-                className="p-2 hover:bg-gray-100 rounded-full transition-colors border border-gray-300"
+                className="p-2 bg-white hover:bg-gray-200 rounded-xl transition-all duration-300 border-2 border-white hover:scale-110 active:scale-95"
               >
                 <LogOut className="w-5 h-5 text-black" />
               </button>
             </div>
           </div>
 
-          {/* Category Filter */}
-          <div className="mt-4 mb-4">
-            <div className="flex items-center space-x-3">
-              <Filter className="w-4 h-4 text-black" />
-              <span className="text-sm text-black font-medium">กรองตามหมวดหมู่:</span>
+          {/* Category Filter - Black & White Theme */}
+          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-white/20">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+                  <Filter className="w-4 h-4 text-black" />
+                </div>
+                <span className="text-sm sm:text-base text-white font-semibold">กรองตามหมวดหมู่:</span>
+              </div>
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-3 py-2 bg-gray-100 text-black text-sm rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-black"
+                className="px-4 py-2 bg-white text-black text-sm sm:text-base rounded-xl border-2 border-white focus:outline-none focus:ring-2 focus:ring-white font-semibold hover:bg-gray-200 transition-all duration-300 cursor-pointer"
               >
                 {allCategories.map((category) => (
-                  <option key={category} value={category}>
+                  <option key={category} value={category} className="bg-white text-black">
                     {category}
                   </option>
                 ))}
@@ -272,21 +284,21 @@ export default function StaffPage() {
             </div>
           </div>
 
-          {/* Progress Bar */}
-          <div className="mt-4">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-black font-medium">
+          {/* Progress Bar - Black & White Theme */}
+          <div className="mt-4 bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-white/20">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-sm sm:text-base text-white font-semibold">
                 ความคืบหน้า {selectedCategory !== 'ทั้งหมด' && `(${selectedCategory})`}
               </span>
-              <span className="text-sm font-extrabold text-black">
+              <span className="text-sm sm:text-lg font-extrabold text-black bg-white px-3 py-1 rounded-full border-2 border-white">
                 {selectedCategory === 'ทั้งหมด' ? `${completedCount}/${totalCount}` : `${filteredCompletedCount}/${filteredTotalCount}`}
               </span>
             </div>
-            <div className="w-full bg-gray-300 rounded-full h-2">
-              <div 
-                className="bg-black h-2 rounded-full transition-all duration-300"
-                style={{ 
-                  width: selectedCategory === 'ทั้งหมด' 
+            <div className="w-full bg-white/20 rounded-full h-3 overflow-hidden border border-white/30">
+              <div
+                className="bg-white h-3 rounded-full transition-all duration-500 shadow-lg"
+                style={{
+                  width: selectedCategory === 'ทั้งหมด'
                     ? `${totalCount > 0 ? (completedCount / totalCount) * 100 : 0}%`
                     : `${filteredTotalCount > 0 ? (filteredCompletedCount / filteredTotalCount) * 100 : 0}%`
                 }}
@@ -297,77 +309,85 @@ export default function StaffPage() {
       </div>
 
       {/* Stock Items - Grouped by Category */}
-      <div className="p-4 space-y-6">
+      <div className="relative p-4 space-y-6">
         {sortedCategoryNames.length === 0 ? (
-          <div className="text-center py-8">
-            <Package className="w-16 h-16 mx-auto mb-4 text-white" />
-            <h3 className="text-lg font-extrabold text-white mb-2 tracking-tight">
+          <div className="text-center py-12 bg-white rounded-3xl border-2 border-black shadow-xl">
+            <div className="w-16 h-16 mx-auto mb-4 bg-black rounded-2xl flex items-center justify-center">
+              <Package className="w-8 h-8 text-white" />
+            </div>
+            <h3 className="text-xl font-extrabold text-black mb-2 tracking-tight">
               ไม่พบสินค้าในหมวดหมู่ &quot;{selectedCategory}&quot;
             </h3>
-            <p className="text-white">
+            <p className="text-black font-semibold">
               ลองเลือกหมวดหมู่อื่น หรือเลือก &quot;ทั้งหมด&quot; เพื่อดูสินค้าทั้งหมด
             </p>
           </div>
         ) : (
           sortedCategoryNames.map((categoryName) => (
-          <div key={categoryName} className="space-y-3">
-            {/* Category Header */}
-            <div className="flex items-center space-x-3 mb-4">
-              <div className="h-1 bg-white flex-1 rounded"></div>
-              <h2 className="text-lg font-extrabold text-black px-4 py-2 bg-white rounded-full border-2 border-black tracking-tight">
-                {categoryName}
-              </h2>
-              <div className="h-1 bg-white flex-1 rounded"></div>
+          <div key={categoryName} className="space-y-4">
+            {/* Category Header - Black & White Theme */}
+            <div className="relative flex items-center mb-6">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full h-1 bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
+              </div>
+              <div className="relative mx-auto">
+                <div className="bg-white px-6 py-3 rounded-2xl shadow-xl border-2 border-white">
+                  <h2 className="text-lg sm:text-xl font-extrabold text-black tracking-tight">
+                    {categoryName}
+                  </h2>
+                </div>
+              </div>
             </div>
 
-            {/* Products in this category */}
-            <div className="space-y-3">
+            {/* Products in this category - Modern Cards */}
+            <div className="space-y-3 sm:space-y-4">
               {groupedProducts[categoryName].map((product) => {
                 const currentValue = stockData[product.id] || ''
                 const status = getStockStatus(currentValue, product.minimumStock)
                 return (
-                  <div key={product.id} className="bg-white rounded-xl p-4 border-2 border-black shadow-sm">
-                    <div className="flex items-start space-x-3">
+                  <div key={product.id} className="group bg-white rounded-2xl p-4 sm:p-5 border-2 border-black shadow-lg hover:shadow-2xl hover:border-gray-700 transition-all duration-300 hover:scale-[1.01]">
+                    <div className="flex items-start space-x-3 sm:space-x-4">
                       <div className="flex-shrink-0 mt-1">
-                        {getStockIcon(status)}
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-black rounded-xl flex items-center justify-center border-2 border-black group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                          {getStockIcon(status)}
+                        </div>
                       </div>
-                      
-                      <div className="flex-1">
-                        <h3 className="font-extrabold text-black mb-1 tracking-tight">{product.name}</h3>
-                        <p className="text-sm text-black mb-3 font-medium">
+
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-extrabold text-black text-base sm:text-lg mb-2 tracking-tight truncate">{product.name}</h3>
+                        <p className="text-xs sm:text-sm text-black mb-3 font-semibold">
                           หน่วย: {product.unit} • ขั้นต่ำ: {formatWithUnit(product.minimumStock, product.unit)}
                           {product.currentStock > 0 && (
                             <span className="ml-2">• เหลือเดิม: {formatWithUnit(product.currentStock, product.unit)}</span>
                           )}
                         </p>
-                        
+
                         <div className="relative">
                           <input
                             type="text"
                             value={currentValue}
                             onChange={(e) => handleInputChange(product.id, e.target.value)}
-                            className={`w-full px-4 py-3 border-2 rounded-xl text-lg font-extrabold text-center transition-all duration-200 outline-none bg-gray-100 text-black placeholder-gray-500 ${getInputBorderColor(status)}`}
+                            className={`w-full px-4 py-3 sm:py-4 border-2 rounded-2xl text-base sm:text-lg font-extrabold text-center transition-all duration-300 outline-none bg-gray-50 text-black placeholder-gray-400 focus:shadow-lg hover:bg-white ${getInputBorderColor(status)}`}
                             placeholder="กรุณาระบุจำนวน"
                           />
 
                           {/* Error message */}
                           {stockErrors[product.id] && (
-                            <p className="mt-1 text-xs text-red-600 text-left">
-                              {stockErrors[product.id]}
+                            <p className="mt-2 text-xs sm:text-sm text-red-600 text-left font-semibold bg-red-50 px-3 py-2 rounded-lg border border-red-200">
+                              ⚠️ {stockErrors[product.id]}
                             </p>
                           )}
-
 
                           {/* Status indicator */}
                           {currentValue !== '' && !stockErrors[product.id] && (
                             <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
                               {status === 'low' && (
-                                <div className="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full font-extrabold border border-yellow-300">
+                                <div className="bg-yellow-400 text-black text-xs sm:text-sm px-3 py-1.5 rounded-full font-extrabold shadow-lg border-2 border-yellow-400">
                                   ใกล้หมด
                                 </div>
                               )}
                               {status === 'out' && (
-                                <div className="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full font-extrabold border border-red-300">
+                                <div className="bg-red-600 text-white text-xs sm:text-sm px-3 py-1.5 rounded-full font-extrabold shadow-lg border-2 border-red-600">
                                   หมดแล้ว
                                 </div>
                               )}
@@ -385,30 +405,35 @@ export default function StaffPage() {
         )}
       </div>
 
-      {/* Notes Section */}
+      {/* Notes Section - Black & White Theme */}
       <div className="p-4">
-        <div className="bg-white rounded-xl p-4 border-2 border-black shadow-sm">
-          <label className="block text-sm font-extrabold text-black mb-2 tracking-tight">
-            หมายเหตุเพิ่มเติม (ไม่บังคับ)
-          </label>
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-black shadow-lg">
+          <div className="flex items-center space-x-2 mb-3">
+            <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+              <Package className="w-4 h-4 text-white" />
+            </div>
+            <label className="block text-sm sm:text-base font-extrabold text-black tracking-tight">
+              หมายเหตุเพิ่มเติม (ไม่บังคับ)
+            </label>
+          </div>
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-black focus:border-black transition-all duration-200 outline-none resize-none bg-gray-100 text-black placeholder-gray-500 font-medium"
+            className="w-full px-4 py-3 border-2 border-black rounded-2xl focus:ring-2 focus:ring-black focus:border-black transition-all duration-300 outline-none resize-none bg-gray-50 text-black placeholder-gray-400 font-medium hover:bg-white"
             rows={3}
             placeholder="เช่น มีของเสียหาย, พบของเพิ่มในตู้เย็น..."
           />
         </div>
       </div>
 
-      {/* Bottom Action Bar */}
-      <div className="sticky bottom-0 bg-white border-t-2 border-black p-4">
+      {/* Bottom Action Bar - Black & White Theme */}
+      <div className="sticky bottom-0 bg-black border-t-2 border-white/20 p-4 shadow-2xl">
         <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center space-x-2 text-sm text-black font-medium">
+          <div className="flex items-center space-x-2 text-xs sm:text-sm text-white font-semibold bg-white/10 backdrop-blur-sm px-3 py-2 rounded-xl border border-white/20">
             <Clock className="w-4 h-4" />
             <span>อัปเดตล่าสุด: {getCurrentTime()}</span>
           </div>
-          <div className="flex items-center space-x-2 text-sm text-black font-medium">
+          <div className="flex items-center space-x-2 text-xs sm:text-sm text-white font-semibold bg-white/10 backdrop-blur-sm px-3 py-2 rounded-xl border border-white/20">
             <User className="w-4 h-4" />
             <span>{user.name}</span>
           </div>
@@ -417,29 +442,31 @@ export default function StaffPage() {
         <button
           onClick={handleSave}
           disabled={submitting || completedCount === 0}
-          className="w-full bg-black text-white py-4 px-6 rounded-xl font-extrabold text-lg hover:bg-gray-800 focus:ring-4 focus:ring-gray-300 transition-all duration-200 flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed border-2 border-black tracking-tight"
+          className="w-full bg-white text-black py-4 px-6 rounded-2xl font-extrabold text-base sm:text-lg hover:bg-gray-200 focus:ring-4 focus:ring-white/50 transition-all duration-300 flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed border-2 border-white tracking-tight shadow-xl hover:shadow-2xl hover:scale-[1.02] active:scale-95"
         >
           {submitting ? (
             <>
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
               <span>กำลังบันทึก...</span>
             </>
           ) : (
             <>
-              <Save className="w-5 h-5" />
+              <Save className="w-5 h-5 sm:w-6 sm:h-6" />
               <span>บันทึกข้อมูล ({completedCount}/{totalCount})</span>
             </>
           )}
         </button>
       </div>
 
-      {/* Success Toast */}
+      {/* Success Toast - Black & White Theme */}
       {showSuccess && (
-        <div className="fixed top-4 left-4 right-4 bg-white text-black p-4 rounded-xl shadow-lg z-50 flex items-center space-x-3 border-2 border-black">
-          <CheckCircle2 className="w-6 h-6 text-green-600" />
+        <div className="fixed top-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-96 bg-white text-black p-4 sm:p-5 rounded-2xl shadow-2xl z-50 flex items-center space-x-3 border-2 border-black animate-in slide-in-from-top-4 fade-in duration-300">
+          <div className="w-10 h-10 bg-black rounded-xl flex items-center justify-center flex-shrink-0">
+            <CheckCircle2 className="w-6 h-6 text-white" />
+          </div>
           <div>
-            <p className="font-extrabold">บันทึกสำเร็จ!</p>
-            <p className="text-sm font-medium">ข้อมูลสต็อกได้รับการอัปเดตแล้ว</p>
+            <p className="font-extrabold text-base sm:text-lg">บันทึกสำเร็จ!</p>
+            <p className="text-sm font-semibold text-gray-700">ข้อมูลสต็อกได้รับการอัปเดตแล้ว</p>
           </div>
         </div>
       )}

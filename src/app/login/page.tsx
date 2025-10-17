@@ -79,27 +79,27 @@ const CoffeeLoginMinimalist = () => {
         {/* Header Section */}
         <div className="text-center mb-12">
           <div className="relative inline-block mb-6">
-            <div className="w-24 h-24 bg-black rounded-3xl flex items-center justify-center shadow-2xl shadow-black/50 relative border-2 border-black">
-              <Image 
-                src="/ns.logowhite.png" 
-                alt="NS Logo" 
-                width={200} 
-                height={200} 
+            <div className="w-40 h-40 bg-black rounded-3xl flex items-center justify-center shadow-2xl shadow-black/50 relative border-2 border-black">
+              <Image
+                src="/DEVSPEC logo Black.png"
+                alt="NS Logo"
+                width={600}
+                height={600}
                 className="drop-shadow-lg"
               />
-              
+
               {/* Sparkle Effect */}
               <div className="absolute -top-2 -right-2">
-                <Sparkles className="w-6 h-6 text-black animate-pulse" />
+                <Sparkles className="w-8 h-8 text-black animate-pulse" />
               </div>
             </div>
-            
+
             {/* Glow Effect */}
-            <div className="absolute inset-0 w-24 h-24 bg-white rounded-3xl blur-xl opacity-20 animate-pulse"></div>
+            <div className="absolute inset-0 w-40 h-40 bg-cyan-100 rounded-3xl blur-xl opacity-20 animate-ping"></div>
           </div>
           
           <h1 className="text-5xl font-extrabold text-white mb-3 tracking-tight">
-            NS-<span className="text-white">Stock</span>
+            <span className="text-white">Stock Management</span>
           </h1>
           <p className="text-white text-lg font-medium">ระบบจัดการสต็อกภายในร้าน</p>
           <div className="w-24 h-1 bg-white rounded-full mx-auto mt-4"></div>
@@ -214,36 +214,64 @@ const CoffeeLoginMinimalist = () => {
               <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/5 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
             </button>
 
+            {/* Demo Credentials Banner */}
+            <div className="bg-gradient-to-r from-orange-50 to-yellow-50 rounded-2xl p-4 border-2 border-orange-200">
+              <div className="flex items-start space-x-3">
+                <div className="flex-shrink-0">
+                  <Sparkles className="w-5 h-5 text-orange-600" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-sm font-bold text-orange-900 mb-2">🎭 Demo Accounts</h3>
+                  <div className="space-y-2 text-xs">
+                    <div className="bg-white/80 rounded-lg p-2 border border-orange-200">
+                      <div className="font-semibold text-orange-800 mb-1">👔 Owner</div>
+                      <div className="font-mono text-gray-700">
+                        <span className="font-semibold">Username:</span> demo-owner<br/>
+                        <span className="font-semibold">Password:</span> password123
+                      </div>
+                    </div>
+                    <div className="bg-white/80 rounded-lg p-2 border border-orange-200">
+                      <div className="font-semibold text-orange-800 mb-1">👨‍💼 Staff</div>
+                      <div className="font-mono text-gray-700">
+                        <span className="font-semibold">Username:</span> demo-staff<br/>
+                        <span className="font-semibold">Password:</span> password123
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* Quick Login Buttons */}
             <div className="space-y-3">
               <div className="flex items-center space-x-4">
-                <div className="flex-1 h-px bg-black"></div>
-                <span className="text-black text-sm font-medium">เข้าสู่ระบบด่วน</span>
-                <div className="flex-1 h-px bg-black"></div>
+                <div className="flex-1 h-px bg-gray-300"></div>
+                <span className="text-gray-600 text-sm font-medium">Quick Login</span>
+                <div className="flex-1 h-px bg-gray-300"></div>
               </div>
-              
+
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
-                  onClick={() => quickLogin('owner', '123456')}
+                  onClick={() => quickLogin('demo-owner', 'password123')}
                   disabled={loading}
-                  className="bg-gray-100 hover:bg-gray-50 border border-gray-300 text-black py-3 px-4 rounded-xl transition-all duration-200 text-sm font-medium hover:border-black disabled:opacity-50"
+                  className="bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white py-3 px-4 rounded-xl transition-all duration-200 text-sm font-bold shadow-md hover:shadow-lg disabled:opacity-50"
                 >
                   <div className="flex items-center justify-center space-x-2">
                     <CheckCircle className="w-4 h-4" />
-                    <span>เจ้าของร้าน</span>
+                    <span>Login as Owner</span>
                   </div>
                 </button>
-                
+
                 <button
                   type="button"
-                  onClick={() => quickLogin('staff1', '123456')}
+                  onClick={() => quickLogin('demo-staff', 'password123')}
                   disabled={loading}
-                  className="bg-gray-100 hover:bg-gray-50 border border-gray-300 text-black py-3 px-4 rounded-xl transition-all duration-200 text-sm font-medium hover:border-black disabled:opacity-50"
+                  className="bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white py-3 px-4 rounded-xl transition-all duration-200 text-sm font-bold shadow-md hover:shadow-lg disabled:opacity-50"
                 >
                   <div className="flex items-center justify-center space-x-2">
                     <CheckCircle className="w-4 h-4" />
-                    <span>พนักงาน</span>
+                    <span>Login as Staff</span>
                   </div>
                 </button>
               </div>
@@ -255,7 +283,7 @@ const CoffeeLoginMinimalist = () => {
         {/* Footer */}
         <div className="text-center mt-8">
           <p className="text-white text-sm font-medium">
-            © 2025 NS-Stock Management System
+            © 2025 Stock Management System
           </p>
         </div>
       </div>

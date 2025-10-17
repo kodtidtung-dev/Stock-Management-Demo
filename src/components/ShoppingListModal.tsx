@@ -168,26 +168,30 @@ const ShoppingListModal: React.FC<ShoppingListModalProps> = ({ isOpen, onClose, 
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-2 sm:p-4 z-50">
-      <div className="bg-white rounded-2xl sm:rounded-3xl max-w-[98vw] sm:max-w-3xl w-full max-h-[90vh] sm:max-h-[85vh] flex flex-col shadow-2xl overflow-hidden border-2 sm:border-4 border-green-200">
-        {/* Header */}
-        <div className="flex items-center justify-between p-3 sm:p-6 border-b-2 border-green-200 bg-gradient-to-r from-green-50 to-green-100">
-          <div className="flex items-center space-x-2 sm:space-x-3 flex-1 min-w-0">
-            <div className="w-9 h-9 sm:w-12 sm:h-12 bg-green-600 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg flex-shrink-0">
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 z-50 animate-in fade-in duration-200">
+      <div className="bg-gray-50 rounded-2xl sm:rounded-3xl max-w-[98vw] sm:max-w-3xl w-full max-h-[90vh] sm:max-h-[85vh] flex flex-col shadow-2xl overflow-hidden border-2 border-gray-200 animate-in slide-in-from-bottom-4 duration-300">
+        {/* Header - Modern with animated gradient */}
+        <div className="relative flex items-center justify-between p-3 sm:p-6 border-b-2 border-gray-200 bg-gradient-to-r from-green-500 to-emerald-600 overflow-hidden rounded-t-2xl sm:rounded-t-3xl">
+          {/* Animated background effect */}
+          <div className="absolute inset-0 bg-gradient-to-r from-green-400/20 to-emerald-500/20 animate-pulse"></div>
+          <div className="relative flex items-center space-x-2 sm:space-x-3 flex-1 min-w-0 z-10">
+            <div className="w-9 h-9 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg flex-shrink-0 border-2 border-white/30">
               <ShoppingBag className="w-4 h-4 sm:w-6 sm:h-6 text-white" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-base sm:text-xl md:text-2xl font-extrabold text-gray-900 tracking-tight truncate">อัพเดทสินค้า</h2>
-              <p className="text-xs sm:text-sm text-gray-600 font-medium">
+              <h2 className="text-base sm:text-xl md:text-2xl font-extrabold text-white tracking-tight truncate drop-shadow-lg">อัพเดทสินค้า</h2>
+              <p className="text-xs sm:text-sm text-white/90 font-medium">
                 {shoppingItems.length} รายการ
               </p>
             </div>
           </div>
+
+          {/* Modern floating close button */}
           <button
             onClick={onClose}
-            className="p-1.5 sm:p-2 hover:bg-white/50 rounded-xl sm:rounded-2xl transition-colors flex-shrink-0"
+            className="relative z-10 p-1.5 sm:p-2 bg-white/20 backdrop-blur-sm hover:bg-white/30 rounded-xl sm:rounded-2xl transition-all duration-300 flex-shrink-0 border border-white/30 hover:scale-110 active:scale-95"
           >
-            <X className="w-5 h-5 sm:w-6 sm:h-6 text-gray-700" />
+            <X className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
           </button>
         </div>
 
@@ -209,7 +213,7 @@ const ShoppingListModal: React.FC<ShoppingListModalProps> = ({ isOpen, onClose, 
               {shoppingItems.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white rounded-xl sm:rounded-2xl border-2 border-gray-200 p-3 sm:p-4 hover:border-green-300 transition-all shadow-md hover:shadow-lg"
+                  className="bg-white rounded-xl sm:rounded-2xl border-2 border-gray-200 p-3 sm:p-4 hover:border-green-400 hover:shadow-xl transition-all duration-300 shadow-md hover:scale-[1.01]"
                 >
                   {/* Item Header */}
                   <div className="flex items-start justify-between mb-2 sm:mb-3">
@@ -342,9 +346,9 @@ const ShoppingListModal: React.FC<ShoppingListModalProps> = ({ isOpen, onClose, 
           )}
         </div>
 
-        {/* Footer */}
+        {/* Footer - Modern with gradient */}
         {shoppingItems.length > 0 && (
-          <div className="p-3 sm:p-6 border-t-2 border-green-200 bg-gradient-to-r from-gray-50 to-green-50">
+          <div className="p-3 sm:p-6 border-t-2 border-gray-200 bg-gradient-to-r from-gray-50 to-green-50">
             <div className="space-y-2 sm:space-y-3">
               {/* Summary */}
               <div className="flex items-center justify-between">
@@ -362,18 +366,18 @@ const ShoppingListModal: React.FC<ShoppingListModalProps> = ({ isOpen, onClose, 
                 </div>
               </div>
 
-              {/* Action Buttons */}
+              {/* Action Buttons - Modern with effects */}
               <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
                 <button
                   onClick={onClose}
-                  className="w-full sm:w-auto px-4 py-2.5 sm:px-6 sm:py-3 bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-800 rounded-xl sm:rounded-2xl transition-colors font-semibold text-sm sm:text-base border-2 border-gray-300 shadow-sm"
+                  className="w-full sm:w-auto px-4 py-2.5 sm:px-6 sm:py-3 bg-white hover:bg-gray-50 active:bg-gray-100 text-gray-800 rounded-xl sm:rounded-2xl transition-all duration-300 font-semibold text-sm sm:text-base border-2 border-gray-300 shadow-md hover:shadow-lg hover:scale-105 active:scale-95"
                 >
                   ปิด
                 </button>
                 <button
                   onClick={updateAllStocks}
                   disabled={shoppingItems.filter(item => item.purchaseAmount > 0).length === 0 || updating === 'all'}
-                  className="flex-1 px-4 py-2.5 sm:px-6 sm:py-3 bg-green-600 hover:bg-green-700 active:bg-green-800 text-white rounded-xl sm:rounded-2xl transition-all font-bold text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-100 disabled:transform-none"
+                  className="flex-1 px-4 py-2.5 sm:px-6 sm:py-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 active:from-green-800 active:to-emerald-800 text-white rounded-xl sm:rounded-2xl transition-all duration-300 font-bold text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-2xl hover:scale-105 active:scale-95 disabled:transform-none disabled:hover:shadow-lg"
                 >
                   {updating === 'all' ? (
                     <span className="flex items-center justify-center space-x-2">

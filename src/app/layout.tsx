@@ -7,19 +7,19 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "NS Stock Management",
+  title: "Stock Management",
   description: "ระบบจัดการสต็อก",
   icons: {
     icon: [
-      { url: "/ns.logowhite.png", sizes: "16x16" },
-      { url: "/ns.logowhite.png", sizes: "32x32" },
-      { url: "/ns.logowhite.png", sizes: "48x48" },
+      { url: "/DEVSPEC logo Black.png", sizes: "16x16" },
+      { url: "/DEVSPEC logo Black.png", sizes: "32x32" },
+      { url: "/DEVSPEC logo Black.png", sizes: "48x48" },
     ],
-    shortcut: "/ns.logowhite.png",
+    shortcut: "/DEVSPEC logo Black.png",
     apple: [
-      { url: "/ns.logowhite.png", sizes: "180x180" },
-      { url: "/ns.logowhite.png", sizes: "152x152" },
-      { url: "/ns.logowhite.png", sizes: "120x120" },
+      { url: "/DEVSPEC logo Black.png", sizes: "180x180" },
+      { url: "/DEVSPEC logo Black.png", sizes: "152x152" },
+      { url: "/DEVSPEC logo Black.png", sizes: "120x120" },
     ],
   },
 };
