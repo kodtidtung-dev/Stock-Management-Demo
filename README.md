@@ -18,7 +18,7 @@
 
 ## 🎯 Overview
 
-**NS Stock Management** is a full-stack inventory management system designed specifically for coffee shops and small businesses. Built with modern web technologies, it provides real-time stock tracking, automated alerts, and comprehensive reporting features.
+**Stock Management** is a full-stack inventory management system designed specifically for coffee shops and small businesses. Built with modern web technologies, it provides real-time stock tracking, automated alerts, and comprehensive reporting features.
 
 ### ✨ Key Features
 
