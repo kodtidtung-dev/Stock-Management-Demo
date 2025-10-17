@@ -1,0 +1,3 @@
+# Force Vercel to regenerate Prisma Client every time
+node_modules/.prisma
+.next
