@@ -1,8 +1,26 @@
 // src/app/api/debug/route.ts
 import { NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
 
 export async function GET() {
   const databaseUrl = process.env.DATABASE_URL_OVERRIDE || process.env.DATABASE_URL
+
+  // Test Prisma connection
+  let prismaTest = { connected: false, error: null, provider: null }
+  try {
+    await prisma.$connect()
+    // @ts-ignore - accessing internal Prisma property
+    const provider = prisma._engineConfig?.activeProvider || 'unknown'
+    prismaTest = { connected: true, error: null, provider }
+  } catch (error) {
+    prismaTest = {
+      connected: false,
+      error: error instanceof Error ? error.message : 'Unknown error',
+      provider: null
+    }
+  } finally {
+    await prisma.$disconnect()
+  }
 
   return NextResponse.json({
     nodeEnv: process.env.NODE_ENV,
@@ -14,5 +32,6 @@ export async function GET() {
     activeDatabaseUrlPrefix: databaseUrl?.substring(0, 30),
     hasConnectionLimit: databaseUrl?.includes('connection_limit'),
     hasPoolTimeout: databaseUrl?.includes('pool_timeout'),
+    prismaTest,
   })
 }
