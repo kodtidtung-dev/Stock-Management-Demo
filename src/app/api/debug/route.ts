@@ -6,7 +6,11 @@ export async function GET() {
   const databaseUrl = process.env.DATABASE_URL_OVERRIDE || process.env.DATABASE_URL
 
   // Test Prisma connection
-  let prismaTest = { connected: false, error: null, provider: null }
+  let prismaTest: { connected: boolean; error: string | null; provider: string | null } = {
+    connected: false,
+    error: null,
+    provider: null
+  }
   try {
     await prisma.$connect()
     // @ts-expect-error - accessing internal Prisma property
